@@ -1,17 +1,28 @@
 #include "NumericalBoard.h"
-#include <algorithm>
 #include <iostream>
-#include <limits>
+
+using namespace std;
+
+shared_ptr<bgf::Player<int>> create_player_obj(const string& name, int symbol, int choice) {
+    if (choice == 2) {
+        return shared_ptr<bgf::Player<int>>(new bgf::RandomPlayer<int>(name, symbol));
+    }
+    return shared_ptr<bgf::Player<int>>(new bgf::Player<int>(name, symbol, bgf::PlayerType::HUMAN));
+}
 
 // ==================== NumericalBoard ====================
 
-NumericalBoard::NumericalBoard()
-    : bgf::Board<int>(3, 3, BLANK) {
-    used_numbers.fill(false);
+NumericalBoard::NumericalBoard() : bgf::Board<int>(3, 3, BLANK) {
+    for (int i = 0; i < 10; i++) {
+        used_numbers[i] = false;
+    }
 }
 
 bool NumericalBoard::line_sums_to_15(int a, int b, int c) const {
-    return a != BLANK && b != BLANK && c != BLANK && (a + b + c == 15);
+    if (a == BLANK || b == BLANK || c == BLANK) {
+        return false;
+    }
+    return (a + b + c == 15);
 }
 
 bool NumericalBoard::update_board(const bgf::Move<int>& move) {
@@ -27,15 +38,15 @@ bool NumericalBoard::update_board(const bgf::Move<int>& move) {
         return false;
     }
 
-    bool is_odd_turn = (n_moves % 2 == 0);
-    bool is_odd_number = (num % 2 != 0);
-    if (is_odd_turn != is_odd_number) {
+    bool odd_turn = (n_moves % 2 == 0);
+    bool odd_num = (num % 2 != 0);
+    if (odd_turn != odd_num) {
         return false;
     }
 
     board[x][y] = num;
     used_numbers[num] = true;
-    ++n_moves;
+    n_moves++;
     return true;
 }
 
@@ -53,95 +64,95 @@ bool NumericalBoard::undo_move(const bgf::Move<int>& move) {
     }
 
     board[x][y] = BLANK;
-    --n_moves;
+    n_moves--;
     return true;
 }
 
 bool NumericalBoard::is_win(const bgf::Player<int>& player) const {
-    (void)player;
-
-    for (int i = 0; i < 3; ++i) {
-        if (line_sums_to_15(board[i][0], board[i][1], board[i][2]) ||
-            line_sums_to_15(board[0][i], board[1][i], board[2][i])) {
+    for (int i = 0; i < 3; i++) {
+        if (line_sums_to_15(board[i][0], board[i][1], board[i][2])) {
+            return true;
+        }
+        if (line_sums_to_15(board[0][i], board[1][i], board[2][i])) {
             return true;
         }
     }
 
-    return line_sums_to_15(board[0][0], board[1][1], board[2][2]) ||
-        line_sums_to_15(board[0][2], board[1][1], board[2][0]);
+    if (line_sums_to_15(board[0][0], board[1][1], board[2][2])) {
+        return true;
+    }
+    if (line_sums_to_15(board[0][2], board[1][1], board[2][0])) {
+        return true;
+    }
+
+    return false;
 }
 
 bool NumericalBoard::is_draw(const bgf::Player<int>& player) const {
-    return n_moves == 9 && !is_win(player);
+    return (n_moves == 9) && !is_win(player);
 }
 
-std::unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
-    return std::make_unique<NumericalBoard>(*this);
+unique_ptr<bgf::Board<int>> NumericalBoard::clone() const {
+    return unique_ptr<bgf::Board<int>>(new NumericalBoard(*this));
 }
 
-std::vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
-    (void)symbol;
-    std::vector<bgf::Move<int>> moves;
+vector<bgf::Move<int>> NumericalBoard::get_valid_moves(int symbol) const {
+    vector<bgf::Move<int>> moves;
     bool need_odd = (n_moves % 2 == 0);
 
-    std::vector<int> available_nums;
-    for (int num = 1; num <= 9; ++num) {
-        if (!used_numbers[num] && ((num % 2 != 0) == need_odd)) {
-            available_nums.push_back(num);
-        }
-    }
-
-    moves.reserve((9 - n_moves) * available_nums.size());
-
-    for (int i = 0; i < rows; ++i) {
-        for (int j = 0; j < columns; ++j) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
             if (board[i][j] == BLANK) {
-                for (int num : available_nums) {
-                    moves.emplace_back(i, j, num);
+                for (int num = 1; num <= 9; num++) {
+                    bool is_odd = (num % 2 != 0);
+                    if (!used_numbers[num] && is_odd == need_odd) {
+                        moves.push_back(bgf::Move<int>(i, j, num));
+                    }
                 }
             }
         }
     }
+
     return moves;
 }
 
 // ==================== NumericalConsoleUI ====================
 
-NumericalConsoleUI::NumericalConsoleUI()
-    : bgf::ConsoleUI<int>(3) {
+NumericalConsoleUI::NumericalConsoleUI() : bgf::ConsoleUI<int>(3) {
 }
 
-std::array<std::shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, int symbol) -> std::shared_ptr<bgf::Player<int>> {
-        std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_player_type(label);
+array<shared_ptr<bgf::Player<int>>, 2> NumericalConsoleUI::setup_players() {
+    string name1;
+    cout << "Enter Player 1 (Odd) name: ";
+    cin >> name1;
 
-        switch (type) {
-        case bgf::PlayerType::RANDOM:
-            return std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
-        case bgf::PlayerType::AI:
-        case bgf::PlayerType::HUMAN:
-        default:
-            return std::make_shared<bgf::Player<int>>(name, symbol, bgf::PlayerType::HUMAN);
-        }
-    };
+    int choice1 = 1;
+    cout << "Choose type for Player 1 (Odd) (1: Human, 2: Random): ";
+    cin >> choice1;
 
-    return {
-        create_player("Player 1 (Odd)", 1),
-        create_player("Player 2 (Even)", 2)
-    };
+    string name2;
+    cout << "Enter Player 2 (Even) name: ";
+    cin >> name2;
+
+    int choice2 = 1;
+    cout << "Choose type for Player 2 (Even) (1: Human, 2: Random): ";
+    cin >> choice2;
+
+    shared_ptr<bgf::Player<int>> p1 = create_player_obj(name1, 1, choice1);
+    shared_ptr<bgf::Player<int>> p2 = create_player_obj(name2, 2, choice2);
+    return {p1, p2};
 }
 
-std::optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {
+optional<bgf::Move<int>> NumericalConsoleUI::get_human_move(const bgf::Player<int>& player) {
     int x, y, num;
-    std::cout << "\n" << player.get_name() << " ("
-        << (player.get_symbol() == 1 ? "Odd: 1,3,5,7,9" : "Even: 2,4,6,8")
-        << "), enter x, y (0 to 2) and number: ";
+    cout << "\n" << player.get_name() << " ("
+         << (player.get_symbol() == 1 ? "Odd: 1,3,5,7,9" : "Even: 2,4,6,8")
+         << "), enter x, y (0 to 2) and number: ";
 
-    while (!(std::cin >> x >> y >> num) || x < 0 || x > 2 || y < 0 || y > 2 || num < 1 || num > 9) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter x, y (0-2) and a number (1-9): ";
+    cin >> x >> y >> num;
+    while (x < 0 || x > 2 || y < 0 || y > 2 || num < 1 || num > 9) {
+        cout << "Invalid input. Please enter x, y (0-2) and a number (1-9): ";
+        cin >> x >> y >> num;
     }
 
     return bgf::Move<int>(x, y, num);
