@@ -1,6 +1,7 @@
 #include <iostream>
 #include "BoardGame_Framework.h"
 #include "NumericalBoard.h"
+#include "Infinity_Game.h"
 using namespace std;
 
 void play_numerical() {
@@ -9,6 +10,15 @@ void play_numerical() {
     auto players = ui->setup_players();
 
     bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
+void play_infinity() {
+    auto ui = make_shared<InfinityConsoleUI>();
+    auto board = make_shared<InfinityBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
 
@@ -65,7 +75,7 @@ int main(){
                 play_numerical();
                 break;
             case 10:
-                //Infinity Tic-Tac-Toe
+                play_infinity();
                 break;
             case 11:
                 //Memory Tic-Tac-Toe
