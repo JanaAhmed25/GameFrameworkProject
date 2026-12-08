@@ -1,12 +1,7 @@
 .vs/
 .idea/
 x64/
-Debug/
-Release/
-GameFram.*/
 *.user
-*.obj
-*.exe
-*.pdb
-*.ilk
-*.suo
+*.slnx
+*.vcxproj
+*.vcxproj.filters
