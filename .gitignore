@@ -5,3 +5,5 @@ x64/
 *.slnx
 *.vcxproj
 *.vcxproj.filters
+.vscode/
+*.exe
