@@ -139,7 +139,11 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="GameFrameworkProject.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="Infinity_Game.cpp" />
+    <ClCompile Include="MemoryXO_Game.cpp" />
+    <ClCompile Include="NumericalBoard.cpp" />
+    <ClCompile Include="SUS_Game.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
