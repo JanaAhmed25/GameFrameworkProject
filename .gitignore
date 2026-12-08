@@ -2,3 +2,6 @@
 .idea/
 x64/
 *.user
+*.slnx
+*.vcxproj
+*.vcxproj.filters
