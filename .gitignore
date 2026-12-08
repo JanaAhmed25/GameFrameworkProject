@@ -1,2 +1,12 @@
-.vscode/
+.vs/
+.idea/
+x64/
+Debug/
+Release/
+GameFram.*/
+*.user
+*.obj
 *.exe
+*.pdb
+*.ilk
+*.suo
