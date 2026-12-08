@@ -1,5 +1,17 @@
 #include <iostream>
+#include "BoardGame_Framework.h"
+#include "NumericalBoard.h"
 using namespace std;
+
+void play_numerical() {
+    auto ui = make_shared<NumericalConsoleUI>();
+    auto board = make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<int> game(board, players, ui);
+    game.run();
+}
+
 
 int main(){
     int choice = -1;
@@ -50,7 +62,7 @@ int main(){
                 //Pyramid Tic-Tac-Toe
                 break;
             case 9:
-                //Numerical Tic-Tac-Toe
+                play_numerical();
                 break;
             case 10:
                 //Infinity Tic-Tac-Toe
