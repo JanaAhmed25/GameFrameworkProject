@@ -9,6 +9,7 @@
 #include "word_tic_tac.h"
 #include "NumericalBoard.h"
 #include "Infinity_Game.h"
+#include "Diamond_Game.h"
 using namespace std;
 
 template <class T, class BoardType, class UIType>
@@ -61,7 +62,7 @@ int main(){
                 play_game<char, MisèreBoard, MisèreConsoleUI>();
                 break;
             case 6:
-                //Diamond Tic-Tac-Toe
+                play_game<char, DiamondBoard, DiamondConsoleUI>();
                 break;
             case 7:
                 play_game<char, FourByFourBoard, FourByFourUI>();
