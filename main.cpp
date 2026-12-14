@@ -1,6 +1,12 @@
 #include <iostream>
 #include "BoardGame_Framework.h"
 #include "SUS_Game.h"
+#include "FourInRow_Game.h"
+#include "FourByFour_Game.h"
+#include "five_by_five.h"
+#include "MemoryXO_Game.h"
+#include "Misère_Game.h"
+#include "word_tic_tac.h"
 #include "NumericalBoard.h"
 #include "Infinity_Game.h"
 using namespace std;
@@ -43,22 +49,22 @@ int main(){
                 play_game<char,SUSBoard,SUSConsoleUI>();
                 break;
             case 2:
-                //Four-in-a-row
+                play_game<char, FourInRowBoard, FourInRowConsoleUI>();
                 break;
             case 3:
-                //5x5 Tic-Tac-Toe
+                play_game<char, FiveByFiveBoard, FiveByFiveConsoleUI>();
                 break;
             case 4:
-                //Word Tic-Tac-Toe
+                play_game<char, WordBoard, WordConsoleUI>();
                 break;
             case 5:
-                //Misere Tic-Tac-Toe
+                play_game<char, MisèreBoard, MisèreConsoleUI>();
                 break;
             case 6:
                 //Diamond Tic-Tac-Toe
                 break;
             case 7:
-                //4x4 Tic-Tac-Toe
+                play_game<char, FourByFourBoard, FourByFourUI>();
                 break;
             case 8:
                 //Pyramid Tic-Tac-Toe
@@ -70,7 +76,7 @@ int main(){
                 play_game<char, InfinityBoard, InfinityConsoleUI>();
                 break;
             case 11:
-                //Memory Tic-Tac-Toe
+                play_game<char, MemoryXOBoard, XOConsoleUI>();
                 break;
             case 0:  
                 cout << "Goodbye!\n"; 
