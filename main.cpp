@@ -1,27 +1,19 @@
 #include <iostream>
 #include "BoardGame_Framework.h"
+#include "SUS_Game.h"
 #include "NumericalBoard.h"
 #include "Infinity_Game.h"
 using namespace std;
 
-void play_numerical() {
-    auto ui = make_shared<NumericalConsoleUI>();
-    auto board = make_shared<NumericalBoard>();
+template <class T, class BoardType, class UIType>
+void play_game() {
+    auto ui = make_shared<UIType>;
+    auto board = make_shared<BoardType>;
     auto players = ui->setup_players();
 
-    bgf::GameEngine<int> game(board, players, ui);
+    bgf::GameEngine<T> game(board, players, ui);
     game.run();
 }
-
-void play_infinity() {
-    auto ui = make_shared<InfinityConsoleUI>();
-    auto board = make_shared<InfinityBoard>();
-    auto players = ui->setup_players();
-
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
-
 
 int main(){
     int choice = -1;
@@ -48,7 +40,7 @@ int main(){
 
         switch (choice) {
             case 1:
-                //SUS
+                play_game<char,SUSBoard,SUSConsoleUI>();
                 break;
             case 2:
                 //Four-in-a-row
@@ -72,10 +64,10 @@ int main(){
                 //Pyramid Tic-Tac-Toe
                 break;
             case 9:
-                play_numerical();
+                play_game<int, NumericalBoard, NumericalConsoleUI>();
                 break;
             case 10:
-                play_infinity();
+                play_game<char, InfinityBoard, InfinityConsoleUI>();
                 break;
             case 11:
                 //Memory Tic-Tac-Toe
