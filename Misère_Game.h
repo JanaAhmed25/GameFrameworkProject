@@ -11,7 +11,7 @@ using namespace std;
 class MisèreBoard : public bgf :: Board<char> {
 private:
     static const char BLANK = ' ';
-    
+
     bool checkWin(char symbol) const;
     static char other(char symbol) { return (symbol == 'X') ? 'O' : 'X'; }
 
