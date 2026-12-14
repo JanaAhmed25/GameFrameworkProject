@@ -7,8 +7,8 @@ using namespace std;
 
 template <class T, class BoardType, class UIType>
 void play_game() {
-    auto ui = make_shared<UIType>;
-    auto board = make_shared<BoardType>;
+    auto ui = make_shared<UIType>();
+    auto board = make_shared<BoardType>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<T> game(board, players, ui);
