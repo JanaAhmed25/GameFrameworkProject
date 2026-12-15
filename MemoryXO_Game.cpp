@@ -1,5 +1,6 @@
 #include "MemoryXO_Game.h"
-
+#include <iostream>
+#include <string>
 
 MemoryXOBoard::MemoryXOBoard() : bgf::Board<char>(3, 3, BLANK) {}
 bool MemoryXOBoard::update_board(const bgf::Move<char>& move) {
@@ -45,4 +46,28 @@ vector<vector<char>> MemoryXOBoard::get_display_matrix() const {
         for (auto& c : row)
             if (c != BLANK) c = HIDDEN;
     return shown;
+}
+array<shared_ptr<bgf::Player<char>>, 2> MemoryXOUI::setup_players() {
+    array<shared_ptr<bgf::Player<char>>, 2> p;
+    char sym[2] = { 'X', 'O' };
+    for (int i = 0; i < 2; ++i) {
+        string label = string("Player ") + sym[i];
+        string name = prompt_player_name(label);
+        if (prompt_player_type(label) == bgf::PlayerType::HUMAN)
+            p[i] = make_shared<bgf::Player<char>>(name, sym[i], bgf::PlayerType::HUMAN);
+        else
+            p[i] = make_shared<bgf::RandomPlayer<char>>(name, sym[i]);
+    }
+    return p;
+}
+
+optional<bgf::Move<char>> MemoryXOUI::get_human_move(const bgf::Player<char>& pl) {
+    int x, y;
+    cout << pl.get_name() << ", enter row and column: ";
+    if (!(cin >> x >> y)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        return nullopt;
+    }
+    return bgf::Move<char>(x, y, pl.get_symbol());
 }

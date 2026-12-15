@@ -2,6 +2,8 @@
 #include "BoardGame_Framework.h"
 #include <memory>
 #include <vector>
+#include <array>
+#include <optional>
 using namespace std;
 
 class MemoryXOBoard :public bgf::Board<char> {
@@ -21,22 +23,8 @@ public:
 
     vector<vector<char>> get_display_matrix() const override;
 };
-
-class XOMinimaxPlayer : public bgf::Player<char> {
-private:
-    char opponent_symbol() const;
-    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
-
+class MemoryXOUI : public bgf::ConsoleUI<char> {
 public:
-    XOMinimaxPlayer(std::string name, char symbol);
-
-    std::optional<bgf::Move<char>> choose_move() override;
-};
-
-class XOConsoleUI : public bgf::ConsoleUI<char> {
-public:
-    XOConsoleUI();
-
     std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
-    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& pl) override;
 };
