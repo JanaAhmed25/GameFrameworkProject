@@ -10,6 +10,7 @@
 #include "NumericalBoard.h"
 #include "Infinity_Game.h"
 #include "Diamond_Game.h"
+#include "Pyramid_Game.h"
 using namespace std;
 
 template <class T, class BoardType, class UIType>
@@ -68,7 +69,7 @@ int main(){
                 play_game<char, FourByFourBoard, FourByFourUI>();
                 break;
             case 8:
-                //Pyramid Tic-Tac-Toe
+                play_game<char, PyramidBoard, PyramidUI>();
                 break;
             case 9:
                 play_game<int, NumericalBoard, NumericalConsoleUI>();
@@ -77,7 +78,7 @@ int main(){
                 play_game<char, InfinityBoard, InfinityConsoleUI>();
                 break;
             case 11:
-                play_game<char, MemoryXOBoard, XOConsoleUI>();
+                play_game<char, MemoryXOBoard, MemoryXOUI>();
                 break;
             case 0:  
                 cout << "Goodbye!\n"; 
