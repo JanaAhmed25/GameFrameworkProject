@@ -77,28 +77,22 @@ vector<bgf :: Move<char>> InfinityBoard :: get_valid_moves(char symbol) const {
     return moves;
 }
 
-InfinityConsoleUI :: InfinityConsoleUI() : bgf :: ConsoleUI<char>(3) {
-}
+InfinityConsoleUI :: InfinityConsoleUI() : bgf :: ConsoleUI<char>(3) {}
 
 array<shared_ptr<bgf :: Player<char>>, 2> InfinityConsoleUI :: setup_players() {
     array<shared_ptr<bgf :: Player<char>>, 2> players;
-    string labels[2] = { "Player X", "Player O" };
-    char symbols[2] = { 'X', 'O' };
+    const string labels[2] = { "Player X", "Player O" };
+    const char symbols[2] = { 'X', 'O' };
 
     for (int i = 0; i < 2; ++i) {
         string name = prompt_player_name(labels[i]);
+        bgf :: PlayerType type = prompt_player_type(labels[i]);
 
-        cout << "Choose " << labels[i] << " type:" << endl
-            << "1. Human" << endl
-            << "2. Random Computer" << endl;
-        int choice;
-        while (!(cin >> choice) || choice < 1 || choice > 2) {
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize> :: max(), '\n');
-            cout << "Invalid choice. Enter 1 or 2: ";
+        if (type == bgf :: PlayerType :: AI) {
+            display_message("Smart AI is not available for Infinity. Using a Random player instead.");
+            type = bgf :: PlayerType :: RANDOM;
         }
-
-        if (choice == 2) {
+        if (type == bgf :: PlayerType :: RANDOM) {
             players[i] = make_shared<bgf :: RandomPlayer<char>>(name, symbols[i]);
         }
         else {
@@ -111,12 +105,11 @@ array<shared_ptr<bgf :: Player<char>>, 2> InfinityConsoleUI :: setup_players() {
 optional<bgf :: Move<char>> InfinityConsoleUI :: get_human_move(const bgf :: Player<char>& player) {
     int x, y;
     cout << endl << player.get_name() << " (" << player.get_symbol() << "), enter x and y (0 to 2): ";
- 
+
     while (!(cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input. Please enter two numbers between 0 and 2: ";
     }
- 
     return bgf :: Move<char>(x, y, player.get_symbol());
 }
