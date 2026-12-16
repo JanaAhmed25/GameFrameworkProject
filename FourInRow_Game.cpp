@@ -86,18 +86,22 @@ static shared_ptr<bgf::Player<char>> make_player(string name, char symbol, int c
 
 array<shared_ptr<bgf::Player<char>>,2> FourInRowConsoleUI::setup_players() {
     string name1, name2;
-    int choice1, choice2;
+    int choice1 = 0, choice2 = 0;
 
     cout << "Enter Player 1 (X) name: ";
     cin >> name1;
-    cout << "Choose type for Player 1 (1: Human, 2: Computer): ";
-    cin >> choice1;
-
+    while (choice1 != 1 && choice1 != 2){
+        cout << "Choose type for Player 1 (1: Human, 2: Computer): ";
+        cin >> choice1;
+    }
+    
     cout << "Enter Player 2 (O) name: ";
     cin >> name2;
-    cout << "Choose type for Player 2 (1: Human, 2: Computer): ";
-    cin >> choice2;
-
+    while (choice2 != 1 && choice2 != 2){
+        cout << "Choose type for Player 2 (1: Human, 2: Computer): ";
+        cin >> choice2;
+    }
+    
     return {make_player(name1, 'X', choice1), make_player(name2, 'O', choice2)};
 }
 
